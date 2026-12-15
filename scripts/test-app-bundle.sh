@@ -60,11 +60,11 @@ test "$(stat -f '%Lp' "$first/Contents/Resources/PRIVACY.md")" = 644
 test "$(stat -f '%Lp' "$first/Contents/Resources/SUPPORT.md")" = 644
 test "$(stat -f '%Lp' "$first/Contents/Resources/UPDATES.md")" = 644
 test "$(stat -f '%Lp' "$first/Contents/MacOS/QuotaTempo")" = 755
-if find "$first" -type d ! -perm 755 -print -quit | grep -q .; then
+if find "$first" -type d ! -perm 755 -print -quit | grep . >/dev/null; then
   echo "Bundle contains a directory without mode 755." >&2
   exit 2
 fi
-if find "$first/Contents/Resources" -type f ! -perm 644 -print -quit | grep -q .; then
+if find "$first/Contents/Resources" -type f ! -perm 644 -print -quit | grep . >/dev/null; then
   echo "Bundle contains a resource without mode 644." >&2
   exit 2
 fi

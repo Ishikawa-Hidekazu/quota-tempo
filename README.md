@@ -365,6 +365,7 @@ Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING
 
 QuotaTempo is built and maintained by [Ishikawa Hidekazu](https://ishikawa.co/en/about/) as part of a small collection of reviewable tools for safer AI operations.
 
+- [Why I built QuotaTempo](https://hidekazuishikawa.substack.com/p/i-got-tired-of-doing-mental-math?utm_source=github&utm_medium=readme&utm_campaign=entry_links) - the story behind it, on my newsletter The Forest Desk
 - [public-source-extractor](https://github.com/Ishikawa-Hidekazu/public-source-extractor) - validate public URLs and turn them into reviewable Markdown or JSON
 - [codex-healthkit](https://github.com/Ishikawa-Hidekazu/codex-healthkit) - create metadata-only local health reports for Codex installations
 - [Explore all public projects](https://ishikawa.co/en/projects/)
