@@ -70,7 +70,7 @@ test "$archive" = "QuotaTempo-$release_version-macOS.zip"
 test -f "$release_dir/$archive"
 
 archive_entries="$(unzip -Z1 "$release_dir/$archive")"
-if printf '%s\n' "$archive_entries" | grep -Eq '(^/|(^|/)\.\.(/|$))'; then
+if printf '%s\n' "$archive_entries" | grep -E '(^/|(^|/)\.\.(/|$))' >/dev/null; then
   echo "Archive contains an unsafe path." >&2
   exit 2
 fi
@@ -127,7 +127,7 @@ test "$(/usr/libexec/PlistBuddy -c 'Print :SUEnableSystemProfiling' "$app/Conten
 test "$(/usr/libexec/PlistBuddy -c 'Print :SUAutomaticallyUpdate' "$app/Contents/Info.plist")" = false
 test "$(/usr/libexec/PlistBuddy -c 'Print :SUAllowsAutomaticUpdates' "$app/Contents/Info.plist")" = false
 otool -l "$app/Contents/MacOS/QuotaTempo" \
-  | grep -q 'path @executable_path/../Frameworks'
+  | grep 'path @executable_path/../Frameworks' >/dev/null
 test ! -e "$app/Contents/Resources/SHA256SUMS"
 test ! -e "$app/Contents/Resources/codex.json"
 test ! -e "$app/Contents/Resources/claude.json"
@@ -136,11 +136,11 @@ test ! -e "$app/Contents/Helpers"
 test "$(stat -f '%Lp' "$app/Contents/Info.plist")" = 644
 test "$(stat -f '%Lp' "$app/Contents/MacOS/QuotaTempo")" = 755
 test "$(stat -f '%Lp' "$app/Contents/MacOS/QuotaTempoBrowserHost")" = 755
-if find "$app" -type d ! -perm 755 -print -quit | grep -q .; then
+if find "$app" -type d ! -perm 755 -print -quit | grep . >/dev/null; then
   echo "App contains a directory without mode 755." >&2
   exit 2
 fi
-if find "$app/Contents/Resources" -type f ! -perm 644 -print -quit | grep -q .; then
+if find "$app/Contents/Resources" -type f ! -perm 644 -print -quit | grep . >/dev/null; then
   echo "App contains a resource without mode 644." >&2
   exit 2
 fi
@@ -149,14 +149,14 @@ signature_details="$(codesign -dv --verbose=4 "$app" 2>&1)"
 nested_signature_details="$(codesign -dv --verbose=4 "$app/Contents/MacOS/QuotaTempo" 2>&1)"
 browser_signature_details="$(codesign -dv --verbose=4 "$app/Contents/MacOS/QuotaTempoBrowserHost" 2>&1)"
 if [[ "$signing" == "ad-hoc" ]]; then
-  printf '%s\n' "$signature_details" | grep -q '^Signature=adhoc$'
-  printf '%s\n' "$nested_signature_details" | grep -q '^Signature=adhoc$'
-  printf '%s\n' "$browser_signature_details" | grep -q '^Signature=adhoc$'
+  printf '%s\n' "$signature_details" | grep '^Signature=adhoc$' >/dev/null
+  printf '%s\n' "$nested_signature_details" | grep '^Signature=adhoc$' >/dev/null
+  printf '%s\n' "$browser_signature_details" | grep '^Signature=adhoc$' >/dev/null
   test "$notarized" = "false"
 else
-  printf '%s\n' "$signature_details" | grep -q '^Authority=Developer ID Application:'
-  printf '%s\n' "$nested_signature_details" | grep -q '^Authority=Developer ID Application:'
-  printf '%s\n' "$browser_signature_details" | grep -q '^Authority=Developer ID Application:'
+  printf '%s\n' "$signature_details" | grep '^Authority=Developer ID Application:' >/dev/null
+  printf '%s\n' "$nested_signature_details" | grep '^Authority=Developer ID Application:' >/dev/null
+  printf '%s\n' "$browser_signature_details" | grep '^Authority=Developer ID Application:' >/dev/null
   if [[ "$notarized" == "true" ]]; then
     xcrun stapler validate "$app"
     spctl --assess --type execute --verbose=2 "$app"
