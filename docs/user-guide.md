@@ -12,14 +12,14 @@ QuotaTempo does not require CodexBar. It does not sign in to either provider and
 
 ## Verify and install
 
-1. Download the QuotaTempo ZIP and its published SHA-256 from the same official release page.
-2. In Terminal, calculate the archive hash:
+1. Save the ZIP and `SHA256SUMS` from the [same official release](https://github.com/Ishikawa-Hidekazu/quota-tempo/releases/latest) in a new, empty folder. Do not mix release versions or rename the files.
+2. Open Terminal in that folder and verify the downloaded ZIP:
 
    ```bash
-   shasum -a 256 QuotaTempo-<version>-macOS.zip
+   shasum -a 256 -c SHA256SUMS
    ```
 
-3. Confirm that the complete value exactly matches the SHA-256 published for that release.
+3. Continue only when the expected QuotaTempo ZIP filename is marked `OK`. If a file is missing, the name/version is different, or verification fails, stop: do not open the ZIP. Check the folder and download both files again from the same release.
 4. In Finder, double-click the ZIP, then drag `QuotaTempo.app` to `/Applications` or your user `Applications` folder. Perform both steps in Finder so macOS records the user-approved move and does not launch the installed app from App Translocation.
 5. Open QuotaTempo from Applications. A focused first-run window confirms that it started and explains the menu-bar display. QuotaTempo does not add a Dock icon.
 
@@ -76,6 +76,8 @@ After applying a reset, confirm the updated window in Codex Settings › Usage, 
 QuotaTempo does not add itself to Login Items automatically. Move it to `/Applications` or your user `Applications` folder before enabling **Launch at login**. A downloaded, translocated, temporary, or verification copy cannot change the login-item setting. If macOS requires approval, the request is not active yet; follow the message to System Settings › General › Login Items. Turn the option off before moving, replacing, or uninstalling QuotaTempo.
 
 ## Send feedback
+
+If the app cannot start, use the existing [first-run report](https://github.com/Ishikawa-Hidekazu/quota-tempo/issues/new?template=public_beta_feedback.yml) or the [product-page contact option](https://ishikawa.co/en/products/quotatempo/#quota-feedback). The in-app button is not required. Enter `unknown` if the version is unavailable and `Not reached` for providers if setup never opened. Describe only the step that stopped; do not attach logs, screenshots, paths, account details, or quota values.
 
 Choose **Send feedback** near **How to read**, or in the first-run guide, to
 open an editable draft addressed to `h@ishikawa.co`. It is available before

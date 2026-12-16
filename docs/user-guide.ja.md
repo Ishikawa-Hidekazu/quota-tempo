@@ -23,14 +23,14 @@ CodexBarは必要ありません。QuotaTempo自身がproviderへログインす
 
 ## 確認してインストールする
 
-1. QuotaTempoのZIPと公開SHA-256を、同じ公式releaseページからダウンロードします。
-2. Terminalでarchiveのhashを計算します。
+1. [同じ公式release](https://github.com/Ishikawa-Hidekazu/quota-tempo/releases/latest)のZIPと`SHA256SUMS`を、新しい空のフォルダへ保存します。版を混ぜず、ファイル名を変更しないでください。
+2. そのフォルダでTerminalを開き、ダウンロードしたZIPを照合します。
 
    ```bash
-   shasum -a 256 QuotaTempo-<version>-macOS.zip
+   shasum -a 256 -c SHA256SUMS
    ```
 
-3. 値全体が、そのreleaseで公開されたSHA-256と完全に一致することを確認します。
+3. 対象のQuotaTempo ZIP名の横に`OK`と表示された場合だけ進めます。ファイルがない、名前や版が違う、照合に失敗した場合はZIPを開かず停止し、保存場所と同じreleaseの2ファイルを確認してください。
 4. FinderでZIPをダブルクリックして展開し、Finder上で`QuotaTempo.app`を`/Applications`またはユーザーの`Applications`フォルダへドラッグします。macOSがユーザーによる移動として記録し、App Translocationから起動しないよう、展開と移動の両方をFinderで行ってください。
 5. ApplicationsからQuotaTempoを開きます。初回案内ウインドウが前面に表示され、起動したこととメニューバー表示の選び方を確認できます。QuotaTempoはDockには表示されません。
 
@@ -93,6 +93,8 @@ resetを適用した後は、Codexの設定 › 使用状況で新しい枠を�
 QuotaTempoがLogin Itemsへ自動登録されることはありません。`/Applications`またはユーザーの`Applications`フォルダへ移動してから、**ログイン時に起動**を有効にしてください。ダウンロード、App Translocation、一時ディレクトリ、検証用コピーからはログイン項目を変更できません。macOS側の許可が必要な場合、その要求はまだ有効ではありません。表示に従ってシステム設定 › 一般 › ログイン項目で許可してください。アプリの移動、置換、アンインストール前にはこの設定をOFFにしてください。
 
 ## 感想を送る
+
+起動できない場合も[既存の初回報告](https://github.com/Ishikawa-Hidekazu/quota-tempo/issues/new?template=public_beta_feedback.yml)や[製品ページの連絡先](https://ishikawa.co/products/quotatempo/#quota-feedback)を使えます。アプリ内ボタンは不要です。版を確認できなければ`unknown`、provider設定前なら`Not reached`を選び、止まった段階だけを記載してください。ログ、画像、個人のパス、アカウント、残量は不要です。
 
 **使い方**の近く、または初回ガイドの**感想を送る**から、`h@ishikawa.co`宛ての編集可能なメール下書きを開けます。
 初回設定が未完了でも、取得待機中・利用不可のときでも使えます。
