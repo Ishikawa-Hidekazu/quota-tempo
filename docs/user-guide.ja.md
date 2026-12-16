@@ -214,3 +214,13 @@ QuotaTempoを削除しても、CodexやClaudeの認証は変更されません�
 Desktop接続を有効にした場合や別のプレビュー版を試した場合は、[許可取消手順（英語）](../PRIVACY.md#desktop-connection-removal)も確認してください。
 macOSのキーチェーンアクセス許可は、公開版の保存データとは別で、アプリを削除するだけでは取り消されません。
 Desktopの観測値は保存されません。再インストールを予定している場合は、提供元の待機期限を保つため更新予定の記録を残してください。
+
+## 作った人
+
+QuotaTempoは、[イシカワヒデカズ](https://ishikawa.co/about/)が作り、手入れを続けています。
+
+### ほかの道具
+
+- [public-source-extractor](https://github.com/Ishikawa-Hidekazu/public-source-extractor/blob/main/README.ja.md) - 公開URLを検証し、確認しやすいMarkdownやJSONに変換するツール。
+- [codex-healthkit](https://github.com/Ishikawa-Hidekazu/codex-healthkit/blob/main/README.ja.md) - ファイルの件数・容量などの情報だけで、Codexの動作環境を点検するツール。
+- [公開中の道具の一覧](https://ishikawa.co/projects/)
